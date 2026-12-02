@@ -13,7 +13,7 @@ import styles from "./home.module.css"
 export function ProHome() {
   return (
     <HomeViews
-      portrait={<Portrait sizes="42px" />}
+      portrait={<Portrait sizes="(min-width: 640px) 100px, 72px" />}
       intro={
         <div className={styles.intro}>
           <p>
