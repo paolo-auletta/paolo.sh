@@ -10,5 +10,10 @@ export const metadata = pageMetadata({
 })
 
 export default function MuteLayout({ children }: { children: ReactNode }) {
-  return children
+  // Swaps the site's warm paper for neutral greys (app/globals.css).
+  return (
+    <div data-palette="neutral" className="contents">
+      {children}
+    </div>
+  )
 }
