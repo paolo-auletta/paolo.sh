@@ -36,7 +36,6 @@ const staticPageHrefs = [
   "/mute",
   "/music",
   "/music/all",
-  "/research",
 ]
 
 const pagePrefetchHrefs = [

@@ -6,7 +6,6 @@ import { SITE_URL } from "@/lib/metadata"
 const PAGES = [
   "/",
   "/fun",
-  "/research",
   "/music",
   "/music/all",
   "/movies",

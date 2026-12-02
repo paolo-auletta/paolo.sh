@@ -42,7 +42,11 @@ function buildFrame(
     const jitter = (hashStep(i, 0, seed) % 100) / 100
     const startRatio = isExcess ? 0.04 : slotRatio * 0.24
     const endRatio = isExcess
-      ? Math.min(0.46, 0.22 + ((i - toText.length) / Math.max(1, maxLen - toText.length)) * 0.2)
+      ? Math.min(
+          0.46,
+          0.22 +
+            ((i - toText.length) / Math.max(1, maxLen - toText.length)) * 0.2
+        )
       : Math.min(1, 0.36 + slotRatio * 0.58 + jitter * 0.06)
 
     if (progress >= endRatio) {
@@ -77,8 +81,7 @@ function buildFrame(
       continue
     }
 
-    const useLetter =
-      localProgress > 0.72 ? h % 10 < 5 : h % 10 < 2
+    const useLetter = localProgress > 0.72 ? h % 10 < 5 : h % 10 < 2
 
     if (useLetter) {
       const char = LETTER_GLYPHS[h % LETTER_GLYPHS.length]
@@ -157,21 +160,19 @@ export function GlitchText({
     return () => cancelAnimationFrame(frameId)
   }, [text, instant, durationMs])
 
-  const liveContent = instant ? (
-    text
-  ) : state.cells ? (
-    state.cells.map((cell, index) =>
-      cell.glitch ? (
-        <span key={index} className={styles.glitchGlyph}>
-          {cell.char}
-        </span>
-      ) : (
-        <span key={index}>{cell.char}</span>
-      )
-    )
-  ) : (
-    state.settledText
-  )
+  const liveContent = instant
+    ? text
+    : state.cells
+      ? state.cells.map((cell, index) =>
+          cell.glitch ? (
+            <span key={index} className={styles.glitchGlyph}>
+              {cell.char}
+            </span>
+          ) : (
+            <span key={index}>{cell.char}</span>
+          )
+        )
+      : state.settledText
 
   return (
     <span className={styles.glitchWrap}>

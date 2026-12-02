@@ -173,7 +173,10 @@ export function useFocusedView({
     const fadeOut: Keyframe[] = [{ opacity: 1 }, { opacity: 0 }]
     const fadeIn: Keyframe[] = [{ opacity: 0 }, { opacity: 1 }]
 
-    if (!opening && document.activeElement === views[viewId].headingRef.current) {
+    if (
+      !opening &&
+      document.activeElement === views[viewId].headingRef.current
+    ) {
       views[viewId].headingRef.current?.blur()
     }
 
@@ -201,9 +204,7 @@ export function useFocusedView({
     if (transitionRef.current !== run) return
 
     // Change the layout, scroll offset and inverse transform before the next paint.
-    await new Promise<void>((resolve) =>
-      requestAnimationFrame(() => resolve())
-    )
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
     if (transitionRef.current !== run) return
 
     const before = section.getBoundingClientRect()

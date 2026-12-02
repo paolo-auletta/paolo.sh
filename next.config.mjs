@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Research now opens in place on the homepage.
+  async redirects() {
+    return [
+      { source: "/research", destination: "/#research", permanent: false },
+    ]
+  },
   images: {
     remotePatterns: [
       {

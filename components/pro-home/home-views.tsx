@@ -1,7 +1,13 @@
 "use client"
 
 import Link from "next/link"
-import { type MouseEvent, type ReactNode, useMemo, useRef, useState } from "react"
+import {
+  type MouseEvent,
+  type ReactNode,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 
 import { PAPERS } from "@/lib/papers"
 
@@ -180,7 +186,7 @@ export function HomeViews({
             className={`${styles.nav} ${proMetaClassName} text-sm`}
           >
             <a
-              href="/research"
+              href="#research"
               onClick={handleResearchClick}
               className={`${proActionLinkClassName} ${styles.textAction}`}
             >
@@ -313,7 +319,10 @@ export function HomeViews({
               data-home-group="experience"
             >
               <div className={styles.sectionTitle}>
-                <h2 id="home-projects-heading" className={styles.sectionHeading}>
+                <h2
+                  id="home-projects-heading"
+                  className={styles.sectionHeading}
+                >
                   Projects
                 </h2>
                 <a
@@ -330,7 +339,9 @@ export function HomeViews({
                   <li key={entry.name} className={styles.indexRow}>
                     <div className={styles.entryHeading}>
                       {entryLink(entry)}
-                      <span className={proEntryDateClassName}>{entry.date}</span>
+                      <span className={proEntryDateClassName}>
+                        {entry.date}
+                      </span>
                     </div>
                     <p
                       className={`${styles.projectDescription} text-sm text-pretty`}
@@ -425,7 +436,7 @@ export function HomeViews({
             >
               <a
                 ref={researchTriggerRef}
-                href="/research"
+                href="#research"
                 onClick={handleResearchClick}
                 className={`${proActionLinkClassName} ${styles.textAction}`}
               >

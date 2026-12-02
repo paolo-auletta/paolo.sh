@@ -9,8 +9,8 @@ export const metadata = {
       "Notes, experiments, and research work on AI, mostly mechanistic interpretability and automated research. Coming soon.",
     path: "/fun/research",
   }),
-  // Keep the serious research page as the indexed destination.
-  alternates: { canonical: "/research" },
+  // The research view on the homepage is the indexed destination.
+  alternates: { canonical: "/" },
   robots: { index: false },
 }
 

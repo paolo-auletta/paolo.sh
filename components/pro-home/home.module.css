@@ -425,7 +425,10 @@ button.textAction {
   transition-duration: 300ms;
 }
 
-[data-home-reveal="true"] > .indexRow + .indexRow :is(.detailPanel, .detailCopy) {
+[data-home-reveal="true"]
+  > .indexRow
+  + .indexRow
+  :is(.detailPanel, .detailCopy) {
   transition-delay: 60ms;
 }
 

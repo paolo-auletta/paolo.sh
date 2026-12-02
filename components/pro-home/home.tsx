@@ -1,5 +1,3 @@
-import Link from "next/link"
-
 import { FunRevealLink } from "@/components/fun-reveal"
 
 import {
@@ -53,9 +51,9 @@ export function ProHome() {
           </p>
           <p>
             Here is my{" "}
-            <Link href="/research" className={proLinkClassName}>
+            <a href="#research" className={proLinkClassName}>
               research
-            </Link>{" "}
+            </a>{" "}
             and my{" "}
             <a
               target="_blank"
