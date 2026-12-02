@@ -23,6 +23,7 @@ import {
   PreviewLinkCardImage,
   PreviewLinkCardTrigger,
 } from "@/components/preview-link-card"
+import { watchDoubleClicks } from "@/components/home/double-click"
 import { GiantNight } from "@/components/home/giant-night"
 import { readTheme, useHomeIntro, useHomeTheme } from "@/components/home/intro"
 import { SkyScene } from "@/components/home/sky-scene"
@@ -229,26 +230,51 @@ function loadLatest() {
 /**
  * A small note at the foot of the scene: what a double click does there.
  * Light on the day's grass, the copy's own ink at night; out of the way of
- * clicks.
+ * clicks. Once someone has tried it, it has said its piece and fades away.
+ * Leaving the page, it goes with the copy (data-home-copy).
  */
 function DoubleClickHint({ isRevealed }: { isRevealed: boolean }) {
   const { theme } = useHomeTheme()
   const prefersReducedMotion = useReducedMotion() ?? false
+  const [isDismissed, setIsDismissed] = useState(false)
+
+  useEffect(() => {
+    if (!isRevealed || isDismissed || prefersReducedMotion) return
+    return watchDoubleClicks(() => setIsDismissed(true), { touch: true })
+  }, [isRevealed, isDismissed, prefersReducedMotion])
+
   // Reduced motion keeps the plane and the beams still: nothing to call.
   if (prefersReducedMotion) return null
 
+  const isShown = isRevealed && !isDismissed
+
   return (
-    <motion.p
+    <div
+      data-home-copy
       aria-hidden
-      className="pointer-events-none fixed inset-x-0 bottom-5 z-10 text-center font-mono text-[11px] tracking-wide text-white/90 select-none [text-shadow:0_1px_4px_oklch(0.25_0.05_140/0.5)] sm:bottom-6 dark:text-foreground/55 dark:[text-shadow:none]"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: isRevealed ? 1 : 0 }}
-      transition={{ duration: 1.2, delay: isRevealed ? 1.6 : 0, ease: EASE }}
+      className="pointer-events-none fixed inset-x-0 bottom-5 z-10 select-none sm:bottom-6"
     >
-      {theme === "dark"
-        ? "double-click anywhere, he\u2019ll light the way"
-        : "double-click the sky, the plane will come"}
-    </motion.p>
+      <motion.p
+        className="text-center font-mono text-[11px] tracking-wide text-white/90 [text-shadow:0_1px_4px_oklch(0.25_0.05_140/0.5)] dark:text-foreground/55 dark:[text-shadow:none]"
+        initial={{ opacity: 0, filter: "blur(0px)", y: 0 }}
+        animate={
+          isShown
+            ? { opacity: 1, filter: "blur(0px)", y: 0 }
+            : isDismissed
+              ? { opacity: 0, filter: "blur(4px)", y: 4 }
+              : { opacity: 0 }
+        }
+        transition={
+          isDismissed
+            ? { duration: 0.6, ease: EASE }
+            : { duration: 1.2, delay: isShown ? 1.6 : 0, ease: EASE }
+        }
+      >
+        {theme === "dark"
+          ? "double-click anywhere, he\u2019ll light the way"
+          : "double-click the sky, the plane will come"}
+      </motion.p>
+    </div>
   )
 }
 
