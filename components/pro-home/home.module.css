@@ -153,7 +153,8 @@
 /* Phones (< 40rem): generous, breathable vertical flow; no height-based shrinking */
 @media (max-width: 39.99rem) {
   .layout {
-    --masthead-gap: calc(44px * var(--density, 1));
+    /* The name sits on the intro the way each heading sits on its list. */
+    --masthead-gap: calc(14px * var(--density, 1));
     --section-gap: calc(55px * var(--density, 1));
     --row-py: calc(13px * var(--density, 1));
 
@@ -437,8 +438,38 @@ button.textAction {
 }
 
 @media (max-width: 39.99rem) {
+  /* Portrait on its own line; below it the name on the left and the links
+   * on the right, spanning the text column like the rows beneath. */
+  .masthead {
+    align-items: baseline;
+    row-gap: calc(0.875rem * var(--density, 1));
+  }
+
+  .identity {
+    display: contents;
+  }
+
+  .portraitWrap {
+    flex-basis: 100%;
+  }
+
+  /* In an opened view, Back stands over the heading as the portrait stands
+   * over the name. */
+  .sectionTitle:has(> .backAction) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: calc(0.875rem * var(--density, 1));
+  }
+
   .nav {
     column-gap: calc(1rem * var(--density, 1));
+  }
+
+  .backAction {
+    position: static;
+    order: -1;
+    translate: none;
   }
 
   .footerLinks {
