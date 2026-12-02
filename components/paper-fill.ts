@@ -14,6 +14,9 @@ export const LEAVE_MS = 480
 /** ms: the paper drawing back in to the copy on the way home. */
 export const ARRIVE_MS = 820
 
+/** ms: the sky opening before the playful intro starts. */
+export const REVEAL_MS = 1200
+
 type Fill = {
   from: number
   to: number
@@ -29,6 +32,10 @@ const easeInOut = (x: number) => -(Math.cos(Math.PI * x) - 1) / 2
 
 /** How much of the screen the paper covers beyond its resting shape, 0–1. */
 export function paperFillAt(now: number) {
+  if (revealing)
+    return revealStart === null
+      ? 1
+      : 1 - easeInOut(Math.min(1, (now - revealStart) / REVEAL_MS))
   if (fill.start === null) fill.start = now
   if (fill.duration <= 0) return fill.to
   const t = Math.min(1, Math.max(0, (now - fill.start) / fill.duration))
@@ -54,4 +61,32 @@ export function arriveHome() {
     return
   }
   fill = { from: 1, to: 0, start: null, duration: ARRIVE_MS }
+}
+
+// The reveal waits under solid paper until the scene can paint frame zero.
+let revealing = false
+let revealStart: number | null = null
+/** A fresh click waits for its own scene, including on repeat visits. */
+export function requestFunReveal() {
+  revealing = true
+  revealStart = null
+}
+/** A failed navigation must not leave the next visit waiting. */
+export function cancelFunReveal() {
+  revealing = false
+}
+/** Renderers include this mode in their paper cache keys. */
+export function isFunReveal() {
+  return revealing
+}
+/** Keep frame zero still until the sky has opened all the way. */
+export function holdFunIntro(now: number, ready: boolean) {
+  if (!revealing) return false
+  if (revealStart === null && ready) revealStart = now
+  if (revealStart !== null && now - revealStart >= REVEAL_MS) {
+    revealing = false
+    fill = { from: 0, to: 0, start: 0, duration: 0 }
+    return false
+  }
+  return true
 }

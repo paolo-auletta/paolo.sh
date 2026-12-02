@@ -28,13 +28,14 @@ export const metadata: Metadata = rootMetadata
 
 const staticPageHrefs = [
   "/",
+  "/fun",
+  "/fun/research",
   "/album",
   "/miky",
   "/movies",
   "/mute",
   "/music",
   "/music/all",
-  "/projects",
   "/research",
 ]
 

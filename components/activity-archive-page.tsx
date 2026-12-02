@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { type ReactNode } from "react"
 
+import { HomeLink } from "@/components/home-href"
 import { HomePagePositionAnchor } from "@/components/home-page-position-anchor"
 import { PaperSheet } from "@/components/paper-sheet"
 
@@ -114,13 +115,12 @@ export function ActivityArchivePage({
                       data-paper="footer"
                       className="flex items-center justify-between gap-4"
                     >
-                      <Link
+                      <HomeLink
                         className={`${footerLinkClassName} cursor-pointer`}
-                        href="/"
                         prefetch={prefetch}
                       >
                         Back
-                      </Link>
+                      </HomeLink>
                       {isExternalViewAll ? (
                         <a
                           href={viewAllHref}

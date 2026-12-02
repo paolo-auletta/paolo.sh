@@ -1,6 +1,7 @@
 "use client"
 
-import Link from "next/link"
+import { HomeLink } from "@/components/home-href"
+
 import { useRef } from "react"
 
 import { Ink } from "@/components/ink"
@@ -62,12 +63,9 @@ export function ResearchCopy() {
         </p>
       </div>
       <div data-entrance="0.28">
-        <Link
-          href="/"
-          className="w-fit text-sm font-medium text-muted-foreground underline decoration-muted-foreground/35 decoration-1 underline-offset-3 transition-colors hover:text-foreground hover:decoration-foreground/50"
-        >
+        <HomeLink className="w-fit text-sm font-medium text-muted-foreground underline decoration-muted-foreground/35 decoration-1 underline-offset-3 transition-colors hover:text-foreground hover:decoration-foreground/50">
           Back
-        </Link>
+        </HomeLink>
       </div>
     </div>
   )

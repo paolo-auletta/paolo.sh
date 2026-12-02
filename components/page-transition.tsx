@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useLayoutEffect, useRef } from "react"
 
+import { cancelHomeIntro } from "@/components/home/intro"
 import { dropCover, pickUpCover } from "@/components/motion/carried-cover"
 import {
   animateFill,
@@ -27,7 +28,26 @@ import {
  */
 
 /** ms: another page's content fading out before going home. */
-const PAGE_OUT_MS = 160
+export const PAGE_OUT_MS = 160
+
+/** ms: give the page back if a route never arrives. */
+export const NAVIGATION_FALLBACK_MS = 4000
+
+/** Modified clicks keep the browser's new-tab and new-window behaviour. */
+export function isPlainClick(
+  event: Pick<
+    MouseEvent,
+    "button" | "metaKey" | "ctrlKey" | "shiftKey" | "altKey"
+  >
+) {
+  return (
+    event.button === 0 &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey
+  )
+}
 
 /** Drops the leaving state: the page is shown again as it is. */
 function clearLeaving() {
@@ -38,14 +58,7 @@ function clearLeaving() {
 
 /** Where a click is going, if it's a plain in-site navigation. */
 function internalTarget(event: MouseEvent) {
-  if (
-    event.defaultPrevented ||
-    event.button !== 0 ||
-    event.metaKey ||
-    event.ctrlKey ||
-    event.shiftKey ||
-    event.altKey
-  ) {
+  if (event.defaultPrevented || !isPlainClick(event)) {
     return null
   }
   const anchor =
@@ -73,6 +86,8 @@ export function PageTransitions() {
   // The new page is in: drop the leaving state before it paints.
   useLayoutEffect(() => {
     clearLeaving()
+    // A route change ends the explicit visit; effect replay must not end it.
+    if (pathname !== "/fun") cancelHomeIntro()
     busy.current = false
   }, [pathname])
 
@@ -80,8 +95,8 @@ export function PageTransitions() {
     const onClick = (event: MouseEvent) => {
       const url = internalTarget(event)
       if (!url || prefersReducedMotion()) return
-      const fromHome = location.pathname === "/"
-      const toHome = url.pathname === "/"
+      const fromHome = location.pathname === "/fun"
+      const toHome = url.pathname === "/fun"
       if (fromHome === toHome) return
 
       // Hold the click back from Next's own Link handler: we navigate once
@@ -111,7 +126,7 @@ export function PageTransitions() {
         clearLeaving()
         dropCover()
         if (fromHome) animateFill(0, ARRIVE_MS)
-      }, 4000)
+      }, NAVIGATION_FALLBACK_MS)
     }
 
     document.addEventListener("click", onClick, { capture: true })

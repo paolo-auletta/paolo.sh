@@ -6,6 +6,7 @@ import {
   sizeCanvas,
   uniformsOf,
 } from "@/components/home/gl"
+import { isFunReveal } from "@/components/paper-fill"
 import type { Keep } from "@/components/home/scene-dom"
 
 /**
@@ -40,6 +41,7 @@ uniform float uGrain;
 uniform float uHug;         // px: how far the paper holds the scene back from the copy
 uniform float uStanding;    // phones: 1 = what stands on the land is cut out over the paper
 uniform float uVeil;        // how opaque the paper is at its thickest
+uniform float uReveal;
 uniform float uFill;        // 0 → 1: the paper spreading out to cover the screen
 uniform vec3 uFillColor;    // the page background the paper becomes
 
@@ -153,6 +155,12 @@ void main() {
   // page background. Measured from the copy's edge (all of it counts as the
   // edge), so at 0 it adds nothing and at 1 it reaches past the farthest
   // corner.
+  // Opening the sky starts at the centre, without the copy's resting paper.
+  if (uReveal > 0.5) {
+    center = uResolution * 0.5;
+    halfSize = vec2(0.0);
+    paper = 0.0;
+  }
   float fillCorner = min(halfSize.x, halfSize.y);
   float dFill = fillDistance(p, center, halfSize, fillCorner);
   // The farthest the front has to go: the screen's farthest corner.
@@ -161,7 +169,11 @@ void main() {
         fillDistance(vec2(uResolution.x, 0.0), center, halfSize, fillCorner)),
     max(fillDistance(vec2(0.0, uResolution.y), center, halfSize, fillCorner),
         fillDistance(uResolution, center, halfSize, fillCorner)));
-  float fillReach = mix(-480.0, fillFar + 480.0, uFill);
+  // The opening starts at the centre straight away; the leave's offscreen
+  // lead-in would otherwise spend the first part of the reveal under paper.
+  float fillReach = uReveal > 0.5
+    ? mix(0.0, fillFar + 480.0, 1.0 - uFill)
+    : mix(-480.0, fillFar + 480.0, uFill);
   // A front that wanders a lot, in long tongues and shorter bays.
   float wander = (fbm(p * 0.0028 + 21.0) - 0.5) * 300.0
     + (fbm(p * 0.009 + 33.0) - 0.5) * 110.0;
@@ -175,6 +187,10 @@ void main() {
   float filled = uFill > 0.0
     ? smoothstep(clumps - 0.3, clumps + 0.3, density)
     : 0.0;
+  // Both sides of the handoff must be bare sky, even before the flag clears.
+  if (uReveal > 0.5) {
+    filled = uFill >= 1.0 ? 1.0 : (uFill > 0.0 ? 1.0 - filled : 0.0);
+  }
   paper = max(paper, filled);
 
   // A veil rather than paper: never fully opaque, and thinner the farther
@@ -182,7 +198,7 @@ void main() {
   // the paper spreads to fill the page it thickens as it goes, from the
   // veil's own opacity to solid just before it covers the screen.
   float body = paper;
-  float veil = mix(uVeil, 1.0, filled * smoothstep(0.0, 0.85, uFill));
+  float veil = uReveal > 0.5 ? 1.0 : mix(uVeil, 1.0, filled * smoothstep(0.0, 0.85, uFill));
   paper = veil * pow(paper, 1.0 + (1.0 - veil) * 1.6);
 
   // Grain: transitions break up into fine speckle instead of a hard line.
@@ -336,6 +352,7 @@ export function createPaperRenderer(
     hug: "uHug",
     standing: "uStanding",
     veil: "uVeil",
+    reveal: "uReveal",
     fill: "uFill",
     fillColor: "uFillColor",
   })
@@ -412,6 +429,7 @@ export function createPaperRenderer(
       gl.uniform1f(u.hug, hug)
       gl.uniform1f(u.standing, standing ? 1 : 0)
       gl.uniform1f(u.veil, veil)
+      gl.uniform1f(u.reveal, isFunReveal() ? 1 : 0)
       gl.uniform1f(u.fill, fill)
       gl.uniform3f(u.fillColor, fillColor[0], fillColor[1], fillColor[2])
       gl.uniform1f(u.grain, dark ? 0.03 : 0.012)

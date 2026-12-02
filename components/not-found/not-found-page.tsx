@@ -5,7 +5,6 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useRef, useState, type MouseEvent } from "react"
 
-import { skipHomeIntro } from "@/components/home/intro"
 import { entranceTransition, fadeUp } from "@/components/motion/entrance"
 
 import { Beach } from "./beach"
@@ -53,7 +52,6 @@ export function NotFoundPage() {
     event.preventDefault()
     if (falling) return
     setFalling(true)
-    skipHomeIntro()
     const landed = beachRef.current?.fall() ?? Promise.resolve()
     landed.then(() => router.push("/"))
   }

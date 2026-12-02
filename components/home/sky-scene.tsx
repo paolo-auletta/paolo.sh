@@ -37,7 +37,8 @@ import {
   readMonoFont,
 } from "@/components/home/scene-dom"
 import { Smoke } from "@/components/home/smoke"
-import { paperFillAt } from "@/components/paper-fill"
+import { DAY_PAINTING } from "@/components/home/scene-images"
+import { paperFillAt, holdFunIntro, isFunReveal } from "@/components/paper-fill"
 import { cn } from "@/lib/utils"
 
 /** The baked painting: generated sky on top, the film still underneath. */
@@ -439,7 +440,7 @@ export function SkyScene({ playIntro, onReveal }: SkySceneProps) {
       const { mist, bands, hug } = paperShape(layout.width, layout.height, keep)
       // Everything the paper is drawn from (its shape follows from the screen
       // and the copy's box).
-      const key = `${wash.toFixed(4)}|${keep.left}|${keep.top}|${keep.right}|${keep.bottom}|${layout.width}x${layout.height}|${photo.top.toFixed(1)}|${paperColor.join()}|${fill.toFixed(4)}`
+      const key = `${isFunReveal()}|${wash.toFixed(4)}|${keep.left}|${keep.top}|${keep.right}|${keep.bottom}|${layout.width}x${layout.height}|${photo.top.toFixed(1)}|${paperColor.join()}|${fill.toFixed(4)}`
       if (key === lastPaperKey) return
       lastPaperKey = key
       if (paper) {
@@ -461,7 +462,9 @@ export function SkyScene({ playIntro, onReveal }: SkySceneProps) {
         })
       } else {
         paperCanvas.style.background = `rgb(${paperColor.map((c) => c * 255).join(",")})`
-        paperCanvas.style.opacity = String(Math.max(wash, fill))
+        paperCanvas.style.opacity = String(
+          isFunReveal() ? 1 : Math.max(wash, fill)
+        )
       }
     }
 
@@ -562,7 +565,8 @@ export function SkyScene({ playIntro, onReveal }: SkySceneProps) {
       ) {
         running = true
       }
-      if (running && !Number.isFinite(debugTime)) {
+      const holding = holdFunIntro(now, worldReadyRef.current)
+      if (!holding && running && !Number.isFinite(debugTime)) {
         clock += dt
       }
       render(clock)
@@ -599,11 +603,8 @@ export function SkyScene({ playIntro, onReveal }: SkySceneProps) {
           style={playIntro ? { background: ZENITH } : undefined}
         >
           <Image
-            src={WORLD.src}
+            {...DAY_PAINTING}
             alt=""
-            fill
-            priority
-            sizes="(max-aspect-ratio: 2000/1083) 185vh, 100vw"
             className="object-cover"
             onLoad={() => {
               worldReadyRef.current = true

@@ -3,6 +3,8 @@
 import { usePathname } from "next/navigation"
 import { useLayoutEffect } from "react"
 
+import { rememberHome } from "@/components/home-href"
+
 /**
  * Where the visitor has just been, so a page can tell how it was entered:
  * from the homepage, from a sibling page, or as the first page of a visit.
@@ -26,6 +28,7 @@ export function NavigationHistory() {
 
   useLayoutEffect(() => {
     committed = pathname
+    rememberHome(pathname)
   }, [pathname])
 
   return null

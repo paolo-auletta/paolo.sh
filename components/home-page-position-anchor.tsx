@@ -4,7 +4,7 @@ import { FALLBACK_ALBUM_TITLE } from "@/lib/music/fallback"
 /**
  * An invisible copy of the homepage copy, laid out with the homepage's own
  * spacing, so the Music and Movies pages start exactly where the homepage
- * text does. Keep it in sync with app/page.tsx.
+ * text does. Keep it in sync with app/fun/page.tsx.
  */
 export function HomePagePositionAnchor() {
   return (

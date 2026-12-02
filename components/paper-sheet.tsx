@@ -26,7 +26,7 @@ export function PaperSheet({
   // Read once, while the page renders.
   const [deal] = useState(() => {
     const from = previousPathname()
-    return !still && (from === null || from === "/")
+    return !still && (from === null || from === "/fun")
   })
   useEntrance(
     sheetRef,

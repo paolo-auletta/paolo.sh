@@ -5,8 +5,8 @@ import { SITE_URL } from "@/lib/metadata"
 /** The pages reachable from the homepage; /album and /miky stay unlisted. */
 const PAGES = [
   "/",
+  "/fun",
   "/research",
-  "/projects",
   "/music",
   "/music/all",
   "/movies",

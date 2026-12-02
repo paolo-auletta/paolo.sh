@@ -15,6 +15,18 @@ const LATE_MOUNT_MS = 2200
 export const WORLD_WAIT_MS = 1500
 
 let introPlayed = false
+let requested = false
+/** An explicit visit gets its full intro until navigation leaves the homepage. */
+export function requestHomeIntro() {
+  requested = true
+  introPlayed = false
+  // This visit starts in the current theme, even if an earlier visit did not.
+  loadedTheme = readTheme()
+}
+/** Release an explicit visit if navigation never reaches the scene. */
+export function cancelHomeIntro() {
+  requested = false
+}
 
 /**
  * The intro plays on a full page load, but not when coming back to the
@@ -87,7 +99,8 @@ export function shouldAnimateIntro(playIntro: boolean) {
     navigator as Navigator & { connection?: { saveData?: boolean } }
   ).connection
   const arrivedLate =
-    performance.now() > LATE_MOUNT_MS || Boolean(connection?.saveData)
+    (!requested && performance.now() > LATE_MOUNT_MS) ||
+    Boolean(connection?.saveData)
   return {
     reducedMotion,
     arrivedLate,

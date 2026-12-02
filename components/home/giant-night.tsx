@@ -50,7 +50,8 @@ import {
   readKeepRect,
   readMonoFont,
 } from "@/components/home/scene-dom"
-import { paperFillAt } from "@/components/paper-fill"
+import { NIGHT_PAINTING } from "@/components/home/scene-images"
+import { paperFillAt, holdFunIntro, isFunReveal } from "@/components/paper-fill"
 
 /**
  * The homepage in dark mode: the falling star from The Iron Giant.
@@ -263,7 +264,7 @@ export function GiantNight({ playIntro, onReveal }: GiantNightProps) {
         const room = Math.max(0, layout.height - keep.bottom)
         bands.bottom = [10, Math.max(52, room * 0.45)]
       }
-      const key = `${wash.toFixed(4)}|${fill.toFixed(4)}|${keep.left}|${keep.top}|${keep.right}|${keep.bottom}|${layout.width}x${layout.height}|${photo.top.toFixed(1)}|${photo.left.toFixed(1)}`
+      const key = `${isFunReveal()}|${wash.toFixed(4)}|${fill.toFixed(4)}|${keep.left}|${keep.top}|${keep.right}|${keep.bottom}|${layout.width}x${layout.height}|${photo.top.toFixed(1)}|${photo.left.toFixed(1)}`
       if (key === lastPaperKey) return
       lastPaperKey = key
       if (paper) {
@@ -288,7 +289,9 @@ export function GiantNight({ playIntro, onReveal }: GiantNightProps) {
         })
       } else {
         paperCanvas.style.background = `rgb(${paperColor.map((c) => c * 255).join(",")})`
-        paperCanvas.style.opacity = String(Math.max(wash, fill))
+        paperCanvas.style.opacity = String(
+          isFunReveal() ? 1 : Math.max(wash, fill)
+        )
       }
     }
 
@@ -408,7 +411,8 @@ export function GiantNight({ playIntro, onReveal }: GiantNightProps) {
       ) {
         running = true
       }
-      if (running && !scrub) {
+      const holding = holdFunIntro(now, worldReadyRef.current)
+      if (!holding && running && !scrub) {
         clock += dt
       }
       tintBars(clock)
@@ -462,13 +466,8 @@ export function GiantNight({ playIntro, onReveal }: GiantNightProps) {
         style={{ background: ZENITH }}
       >
         <Image
-          src={WORLD.src}
+          {...NIGHT_PAINTING}
           alt=""
-          fill
-          priority
-          // Already a small webp; re-encoding it loses the faint stars
-          // low in the sky, which is the part the page rests on.
-          unoptimized
           className="object-cover"
           onLoad={() => {
             worldReadyRef.current = true
