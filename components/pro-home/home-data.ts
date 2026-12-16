@@ -10,7 +10,7 @@ export const currentExperienceEntries = [
     caption: "Mechanistic interpretability in Prof. Liò's group",
     date: "Jul 2026 – now",
     detail:
-      "I study how a language model can be pulled back on track, from the inside, when a misleading source derails its answer. Across three models, fixing only the first token of the answer works almost as well as the full repair.",
+      "I study how a language model can be pulled back on track, from the inside, when a misleading source derails its answer. It turns out that the mistake and its correction largely run through the same small part of the model.",
   },
   {
     prefix: "Building",

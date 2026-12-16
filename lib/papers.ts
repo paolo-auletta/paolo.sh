@@ -4,7 +4,7 @@ export type Paper = {
   /** In the paper's order. `ME` marks the one to set in bold. */
   authors: string[]
   status: string
-  /** One plain sentence on what the paper finds. */
+  /** What the paper finds, in plain words: no figures or model names. */
   summary: string
 }
 
@@ -15,11 +15,11 @@ export const ME = "P. Auletta"
 export const PAPERS: Paper[] = [
   {
     title:
-      "Beyond the First Token? What Sparse-Autoencoder Interventions Actually Repair in RAG",
-    authors: ["P. Auletta", "S. Greenhalgh", "A. Canonico", "C. M. Giannetti"],
-    status: "Preprint",
+      "A Few Attention Heads Carry Both Copied Errors and Their Correction in RAG",
+    authors: ["A. Canonico", "S. Greenhalgh", "P. Auletta", "C. M. Giannetti"],
+    status: "Under review",
     summary:
-      "Sparse-autoencoder edits that rescue RAG answers from misleading documents act mostly on the first answer token: forcing that token alone works about as well, on Gemma-2, Gemma-3 and Qwen2.5.",
+      "When a language model answers from documents, one misleading passage can be enough to make it copy a wrong answer. We found that the mistake and its correction largely run through the same small part of the model: the few components that read the answer from the text. Fixing the error mostly means turning their attention back to the right passage.",
   },
   {
     title: "A Scaling Law for Fine Detail in Segmentation Learning",
@@ -32,7 +32,7 @@ export const PAPERS: Paper[] = [
       "M. Geraci",
       "T. Ullman",
     ],
-    status: "Preprint",
+    status: "Under review",
     summary:
       "Segmentation masks start as oversized blurs of the truth and sharpen as a power law in training steps; across three SegFormer sizes, one scaling law in compute.",
   },
