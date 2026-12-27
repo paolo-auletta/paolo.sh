@@ -55,12 +55,7 @@ export function ProHome() {
               research
             </a>{" "}
             and my{" "}
-            <a
-              target="_blank"
-              rel="noreferrer"
-              href={GITHUB_URL}
-              className={proLinkClassName}
-            >
+            <a href="#projects" className={proLinkClassName}>
               projects
             </a>
             . If you are interested in these topics, feel free to{" "}

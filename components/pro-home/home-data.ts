@@ -46,11 +46,18 @@ export const previousExperienceEntries = [
 
 export const projectEntries = [
   {
-    name: "Better Skills",
-    url: "https://better-skills.dev",
-    // Placeholder copy — to be confirmed by Paolo
-    caption: "A place to store and manage skills for coding agents.",
-    date: "Developer tool",
+    name: "Whole",
+    url: "https://whole.paolo.sh/",
+    caption:
+      "A Mac app to see what’s running, free up space, and keep it awake, integrated with your agents.",
+    date: "Mac app",
+  },
+  {
+    name: "Better T3",
+    url: "https://better-t3.paolo.sh/",
+    caption:
+      "A calmer interface for T3 Code on Mac, my daily driver for working with agents.",
+    date: "Interface",
   },
   {
     name: "mute",

@@ -77,6 +77,8 @@ export function HomeViews({
   const experienceSectionRef = useRef<HTMLElement>(null)
   const experienceHeadingRef = useRef<HTMLHeadingElement>(null)
   const experienceTriggerRef = useRef<HTMLButtonElement>(null)
+  const projectsSectionRef = useRef<HTMLElement>(null)
+  const projectsHeadingRef = useRef<HTMLHeadingElement>(null)
   const researchSectionRef = useRef<HTMLElement>(null)
   const researchHeadingRef = useRef<HTMLHeadingElement>(null)
   const researchTriggerRef = useRef<HTMLAnchorElement>(null)
@@ -99,6 +101,18 @@ export function HomeViews({
     []
   )
 
+  const anchors = useMemo(
+    () => ({
+      projects: {
+        hash: "#projects",
+        view: "experience" as const,
+        sectionRef: projectsSectionRef,
+        headingRef: projectsHeadingRef,
+      },
+    }),
+    []
+  )
+
   const {
     activeView,
     busy,
@@ -111,6 +125,7 @@ export function HomeViews({
   } = useFocusedView({
     rootRef: mainRef,
     views,
+    anchors,
     onInstantView: (target) => {
       if (target === "experience") {
         setExperienceRows(openRows)
@@ -128,9 +143,9 @@ export function HomeViews({
         setResearchExpanded(false)
       }
     },
-    onBeforeSwapToFocused: (target) => {
+    onBeforeSwapToFocused: (target, anchor) => {
       if (target === "experience") {
-        setExperienceRows(overviewRows)
+        setExperienceRows(anchor ? openRows : overviewRows)
       } else if (target === "research") {
         setResearchExpanded(false)
       }
@@ -157,6 +172,29 @@ export function HomeViews({
     }
     event.preventDefault()
     openView("research", event.currentTarget)
+  }
+
+  function handleIntroClick(event: MouseEvent<HTMLDivElement>) {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return
+    }
+    const anchor =
+      event.target instanceof Element ? event.target.closest("a") : null
+    const hash = anchor?.getAttribute("href")
+    if (hash === "#research") {
+      event.preventDefault()
+      openView("research", anchor)
+    } else if (hash === "#projects") {
+      event.preventDefault()
+      openView("experience", anchor, "projects")
+    }
   }
 
   const focused = activeView !== null
@@ -215,7 +253,12 @@ export function HomeViews({
       <div
         className={`${styles.sections} text-base leading-relaxed text-muted-foreground`}
       >
-        <div hidden={focused} inert={busy || focused} data-home-overview>
+        <div
+          hidden={focused}
+          inert={busy || focused}
+          data-home-overview
+          onClick={handleIntroClick}
+        >
           {intro}
         </div>
 
@@ -315,11 +358,14 @@ export function HomeViews({
         >
           {isExperience && (
             <section
+              ref={projectsSectionRef}
               aria-labelledby="home-projects-heading"
               data-home-group="experience"
             >
               <div className={styles.sectionTitle}>
                 <h2
+                  ref={projectsHeadingRef}
+                  tabIndex={-1}
                   id="home-projects-heading"
                   className={styles.sectionHeading}
                 >
